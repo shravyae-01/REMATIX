@@ -447,7 +447,7 @@ document.getElementById("checkoutForm").addEventListener("submit",function(e){
     address:document.getElementById("customerAddress").value,
     city:document.getElementById("customerCity").value,
     payment:document.getElementById("paymentMethod").value,
-    deliveryPerson:"Rahul Kumar",
+    deliveryPerson:"oliva david",
     deliveryPhone:"9876543210",
     returnStatus:"Not requested"
   };
