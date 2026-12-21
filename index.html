@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REMATIX | ReBuild • Reuse • ReSell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-strip">♻️ Give materials a second life · Build smarter with REMATIX</div>
+
+<header class="header">
+  <a class="logo" href="#" onclick="showPage('home')">
+    <span class="logo-icon">R</span>
+    <span>REMA<span class="logo-accent">TIX</span><small>ReBuild • Reuse • ReSell</small></span>
+  </a>
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  <nav id="navMenu">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('buy')">Buy Materials</a>
+    <a href="#" onclick="showPage('sell')">Sell Materials</a>
+    <a href="#" onclick="showPage('tracking')">Track Order</a>
+    <a href="#" onclick="showPage('feedback')">Feedback</a>
+    <a href="#" onclick="showPage('about')">About Us</a>
+  </nav>
+  <button class="cart-button" onclick="showPage('cart')">🛒 Cart <span id="cartCount">0</span></button>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">♻️ THE SMART MATERIAL MARKETPLACE</span>
+      <h1>Build Better.<br><span>Waste Less.</span><br>Save More.</h1>
+      <p>Discover quality construction materials, compare prices, buy at the right value and turn unused materials into money.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="showPage('buy')">Explore Materials ↗</button>
+        <button class="btn btn-light" onclick="showPage('sell')">Sell Your Materials</button>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-avatars"><span>👷</span><span>🏗️</span><span>♻️</span></div>
+        <div><strong>One smarter marketplace</strong><small>For buyers, sellers & builders</small></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.pexels.com/photos/2219024/pexels-photo-2219024.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Construction site" onerror="imageFallback(this,'🏗️')">
+      <div class="floating-card float-one"><span>♻️</span><div><strong>Reuse more</strong><small>Waste less</small></div></div>
+      <div class="floating-card float-two"><span>💰</span><div><strong>Better value</strong><small>Compare prices</small></div></div>
+      <div class="hero-sticker">BUILD<br>SMARTER!</div>
+    </div>
+  </div>
+
+  <div class="stats-band">
+    <div><strong>♻️</strong><b>Reuse First</b><small>Support circular building</small></div>
+    <div><strong>💸</strong><b>Smart Prices</b><small>Compare market value</small></div>
+    <div><strong>🚚</strong><b>Easy Tracking</b><small>Follow your order journey</small></div>
+    <div><strong>🤝</strong><b>Direct Connect</b><small>Reach material suppliers</small></div>
+  </div>
+
+  <section class="section-pad">
+    <div class="section-heading">
+      <div><span class="eyebrow">EXPLORE OUR MARKET</span><h2>What are you <span>looking for?</span></h2><p>Everything your construction project needs, all in one place.</p></div>
+      <button class="text-link" onclick="showPage('buy')">View all materials ↗</button>
+    </div>
+    <div class="category-grid">
+      <button class="category-card cat-green" onclick="filterCategory('Cement')"><span>🧱</span><b>Cement</b><small>Strong foundations</small></button>
+      <button class="category-card cat-orange" onclick="filterCategory('Bricks')"><span>🏠</span><b>Bricks</b><small>Build every layer</small></button>
+      <button class="category-card cat-purple" onclick="filterCategory('Steel')"><span>🏗️</span><b>Steel</b><small>Strength that lasts</small></button>
+      <button class="category-card cat-blue" onclick="filterCategory('Wood')"><span>🪵</span><b>Wood</b><small>Natural materials</small></button>
+      <button class="category-card cat-yellow" onclick="filterCategory('Tiles')"><span>🟫</span><b>Tiles</b><small>Finishing touches</small></button>
+      <button class="category-card cat-pink" onclick="filterCategory('Other')"><span>🧰</span><b>Other</b><small>More essentials</small></button>
+    </div>
+  </section>
+
+  <section class="home-feature">
+    <div class="feature-image">
+      <img src="https://images.pexels.com/photos/5323962/pexels-photo-5323962.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Construction materials" onerror="imageFallback(this,'🧱')">
+    </div>
+    <div class="feature-copy">
+      <span class="eyebrow">A SMARTER WAY TO BUILD</span>
+      <h2>Good materials deserve <span>a second chance.</span></h2>
+      <p>Have leftover bricks, steel, tiles or wood? Don't let them sit unused. List them on REMATIX and connect with people who need them.</p>
+      <button class="btn btn-dark" onclick="showPage('sell')">Start Selling Today ↗</button>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="section-heading">
+      <div><span class="eyebrow">HANDPICKED FOR YOU</span><h2>Popular <span>materials</span></h2><p>Explore popular construction materials and compare their prices.</p></div>
+      <button class="text-link" onclick="showPage('buy')">Shop all ↗</button>
+    </div>
+    <div class="product-grid" id="homeProducts"></div>
+  </section>
+
+  <section class="promo-banner">
+    <div><span class="eyebrow">HAVE EXTRA MATERIALS?</span><h2>Your unused stock<br>could be someone else's <em>perfect deal.</em></h2><p>List it. Connect. Sell it. Make every material count.</p><button class="btn btn-dark" onclick="showPage('sell')">List Your Materials ↗</button></div>
+    <div class="promo-emoji">♻️</div>
+  </section>
+
+  <section class="section-pad">
+    <div class="section-heading center-heading"><div><span class="eyebrow">WHY REMATIX?</span><h2>Building a <span>better tomorrow.</span></h2><p>A simple marketplace with a purpose beyond buying and selling.</p></div></div>
+    <div class="benefit-grid">
+      <article class="benefit-card"><span>💚</span><h3>Eco-friendly choices</h3><p>Give reusable construction materials another life and reduce unnecessary waste.</p></article>
+      <article class="benefit-card"><span>💰</span><h3>Value for money</h3><p>Compare prices, material conditions and quantities before making a decision.</p></article>
+      <article class="benefit-card"><span>🤝</span><h3>Easy connections</h3><p>Discover sellers, suppliers and useful materials through one marketplace.</p></article>
+    </div>
+  </section>
+</section>
+
+<!-- BUY -->
+<section id="buy" class="page">
+  <div class="page-banner buy-banner">
+    <span class="eyebrow">THE REMATIX MARKETPLACE</span>
+    <h1>Find materials.<br><span>Build your future.</span></h1>
+    <p>Compare REMATIX prices with indicative market reference prices, check quality and choose what works for your project.</p>
+  </div>
+  <section class="section-pad">
+    <div class="market-toolbar">
+      <div><span class="eyebrow">SHOP SMART</span><h2>Explore <span>materials</span></h2></div>
+      <div class="search-box"><span>⌕</span><input id="materialSearch" type="search" placeholder="Search bricks, cement, steel..." oninput="renderBuy()"></div>
+    </div>
+    <div class="filter-row">
+      <button class="filter-chip selected" onclick="setFilter('All',this)">All Materials</button>
+      <button class="filter-chip" onclick="setFilter('Cement',this)">Cement</button>
+      <button class="filter-chip" onclick="setFilter('Bricks',this)">Bricks</button>
+      <button class="filter-chip" onclick="setFilter('Steel',this)">Steel</button>
+      <button class="filter-chip" onclick="setFilter('Wood',this)">Wood</button>
+      <button class="filter-chip" onclick="setFilter('Tiles',this)">Tiles</button>
+      <button class="filter-chip" onclick="setFilter('Other',this)">Other</button>
+    </div>
+    <div class="market-note">💡 Market prices are indicative reference values. Actual rates vary by brand, quality, quantity and location.</div>
+    <div class="product-grid" id="buyProducts"></div>
+  </section>
+</section>
+
+<!-- PRODUCT DETAILS -->
+<section id="product" class="page"><section class="section-pad" id="productDetail"></section></section>
+
+<!-- SELL -->
+<section id="sell" class="page">
+  <div class="page-banner sell-banner"><span class="eyebrow">TURN LEFTOVERS INTO VALUE</span><h1>Don't waste it.<br><span>Sell it with REMATIX.</span></h1><p>List unused or surplus construction materials and connect with potential buyers.</p></div>
+  <section class="section-pad sell-layout">
+    <div class="sell-intro">
+      <span class="eyebrow">START SELLING</span><h2>Your extra stock<br>has <span>real value.</span></h2>
+      <p>Share a few details about your materials. Add a fair expected selling price and let interested buyers discover your listing.</p>
+      <div class="sell-perks">
+        <div>📸 <span><b>Add clear photos</b><small>Help buyers understand the material.</small></span></div>
+        <div>📍 <span><b>Set your location</b><small>Help nearby buyers find your listing.</small></span></div>
+        <div>💸 <span><b>Choose your price</b><small>Set your expected selling value.</small></span></div>
+      </div>
+      <img class="sell-side-image" src="https://images.pexels.com/photos/1537008/pexels-photo-1537008.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Construction site" onerror="imageFallback(this,'🏗️')">
+    </div>
+    <form class="sell-form" id="sellForm">
+      <span class="eyebrow">MATERIAL DETAILS</span><h2>List your material</h2>
+      <label>Material name<input id="sellName" required placeholder="e.g. Red bricks"></label>
+      <div class="form-two">
+        <label>Category<select id="sellCategory" required><option value="">Select category</option><option>Cement</option><option>Bricks</option><option>Steel</option><option>Wood</option><option>Tiles</option><option>Other</option></select></label>
+        <label>Condition<select id="sellCondition"><option>New</option><option>Good</option><option>Used</option></select></label>
+      </div>
+      <div class="form-two">
+        <label>Quantity<input id="sellQty" required type="number" min="1" placeholder="e.g. 500"></label>
+        <label>Unit<input id="sellUnit" required placeholder="bags / pieces / kg"></label>
+      </div>
+      <div class="form-two">
+        <label>Your selling price (₹)<input id="sellPrice" required type="number" min="1" placeholder="Enter amount"></label>
+        <label>Market reference price (₹)<input id="sellMarketPrice" type="number" min="0" placeholder="Optional"></label>
+      </div>
+      <label>Original buy price (₹)<input id="sellBuyPrice" type="number" min="0" placeholder="Optional"></label>
+      <label>Location<input id="sellLocation" required placeholder="Area, City"></label>
+      <label>Seller name<input id="sellerName" required placeholder="Your name"></label>
+      <label>Contact number<input id="sellerPhone" required type="tel" pattern="[0-9]{10}" placeholder="10-digit mobile number"></label>
+      <label>Photo URL (optional)<input id="sellImage" type="url" placeholder="Paste an image URL"></label>
+      <label>Material description<textarea id="sellDescription" rows="3" placeholder="Describe quality, size, brand or other details..."></textarea></label>
+      <button class="btn btn-primary full-btn" type="submit">Publish My Listing ↗</button>
+      <p class="form-footnote">Your listing is saved in this browser for this demo.</p>
+    </form>
+  </section>
+  <section class="section-pad"><div class="section-heading"><div><span class="eyebrow">COMMUNITY LISTINGS</span><h2>Recently <span>listed</span></h2></div></div><div class="product-grid" id="userListings"></div></section>
+</section>
+
+<!-- CART -->
+<section id="cart" class="page">
+  <section class="section-pad">
+    <div class="section-heading"><div><span class="eyebrow">YOUR SELECTION</span><h2>Shopping <span>cart</span></h2><p>Review your materials before checkout.</p></div></div>
+    <div id="cartContent"></div>
+  </section>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkout" class="page">
+  <section class="section-pad checkout-layout">
+    <div><span class="eyebrow">ALMOST THERE</span><h2>Complete your <span>order.</span></h2><p>Enter your delivery details to place this demo order.</p>
+      <form id="checkoutForm" class="sell-form checkout-form">
+        <label>Full name<input id="customerName" required placeholder="Your full name"></label>
+        <label>Phone number<input id="customerPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number"></label>
+        <label>Delivery address<textarea id="customerAddress" rows="3" required placeholder="House number, street, area"></textarea></label>
+        <label>City<input id="customerCity" required placeholder="Your city"></label>
+        <label>Payment method<select id="paymentMethod"><option>Cash on Delivery (Demo)</option><option>Pay on pickup (Demo)</option></select></label>
+        <button class="btn btn-primary full-btn" type="submit">Place Demo Order ↗</button>
+      </form>
+    </div>
+    <aside class="order-summary" id="checkoutSummary"></aside>
+  </section>
+</section>
+
+<!-- TRACKING -->
+<section id="tracking" class="page">
+  <div class="page-banner track-banner"><span class="eyebrow">YOUR ORDER JOURNEY</span><h1>Every step,<br><span>right on track.</span></h1><p>View your demo orders and delivery partner details.</p></div>
+  <section class="section-pad"><div class="section-heading"><div><span class="eyebrow">ORDER UPDATES</span><h2>Track your <span>orders</span></h2></div></div><div id="trackingContent"></div></section>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback" class="page">
+  <div class="page-banner feedback-banner">
+    <span class="eyebrow">YOUR VOICE MATTERS</span>
+    <h1>Share your <span>experience.</span></h1>
+    <p>Help us make REMATIX better for every builder and buyer.</p>
+  </div>
+  <section class="section-pad">
+    <form class="sell-form feedback-form" id="feedbackForm">
+      <span class="eyebrow">CUSTOMER FEEDBACK</span>
+      <h2>How was your experience?</h2>
+      <label>Your name<input id="feedbackName" required placeholder="Enter your name"></label>
+      <label>Order ID (optional)<input id="feedbackOrder" placeholder="Your order ID"></label>
+      <label>Rate your experience</label>
+      <div class="rating-stars" id="ratingStars">
+        <button type="button" onclick="setRating(1)">★</button>
+        <button type="button" onclick="setRating(2)">★</button>
+        <button type="button" onclick="setRating(3)">★</button>
+        <button type="button" onclick="setRating(4)">★</button>
+        <button type="button" onclick="setRating(5)">★</button>
+      </div>
+      <label>Feedback category<select id="feedbackType"><option>Product Quality</option><option>Pricing</option><option>Delivery</option><option>Seller Experience</option><option>Website Experience</option><option>Other</option></select></label>
+      <label>Your comments<textarea id="feedbackMessage" required rows="4" placeholder="Tell us what you liked or what we can improve..."></textarea></label>
+      <button class="btn btn-primary full-btn" type="submit">Submit Feedback ↗</button>
+    </form>
+    <div class="section-heading review-heading"><div><span class="eyebrow">COMMUNITY VOICES</span><h2>Customer <span>reviews</span></h2></div></div>
+    <div id="feedbackList" class="feedback-grid"></div>
+  </section>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <div class="about-hero">
+    <div><span class="eyebrow">OUR STORY · OUR PURPOSE</span><h1>Building a world<br>where nothing <span>goes to waste.</span></h1><p>REMATIX is a smarter construction material marketplace built around reuse, affordability and meaningful connections.</p><button class="btn btn-light" onclick="showPage('buy')">Explore the marketplace ↗</button></div>
+    <img src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Modern construction" onerror="imageFallback(this,'🏢')">
+  </div>
+  <section class="section-pad about-story">
+    <div><span class="eyebrow">WHO WE ARE</span><h2>A marketplace with <span>a meaningful mission.</span></h2></div>
+    <div><p>Construction projects often leave behind surplus materials that still have useful life. At the same time, other builders and individuals search for affordable materials. REMATIX aims to connect these two sides through one convenient digital platform.</p><p>Our idea is simple: make it easier to discover, compare, buy and resell construction materials. By encouraging reuse, we want to support smarter purchasing decisions and help reduce avoidable material waste.</p></div>
+  </section>
+  <section class="about-image-band">
+    <img src="https://images.pexels.com/photos/1105766/pexels-photo-1105766.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Building architecture" onerror="imageFallback(this,'🏙️')">
+    <div><span class="eyebrow">OUR VISION</span><h2>A more connected and resource-conscious construction industry.</h2></div>
+  </section>
+  <section class="section-pad">
+    <div class="section-heading center-heading"><div><span class="eyebrow">WHAT GUIDES US</span><h2>Our mission & <span>values.</span></h2></div></div>
+    <div class="values-grid">
+      <article><span>🎯</span><h3>Our Mission</h3><p>Make construction material buying and selling simpler, more accessible and more value-conscious.</p></article>
+      <article><span>🌍</span><h3>Our Vision</h3><p>Encourage a culture where reusable resources are recognized, shared and put to good use.</p></article>
+      <article><span>🤝</span><h3>Our Values</h3><p>Trust, transparency, affordability, convenience and responsible resource use.</p></article>
+    </div>
+  </section>
+  <section class="section-pad">
+    <div class="section-heading center-heading"><div><span class="eyebrow">SIMPLE BY DESIGN</span><h2>How REMATIX <span>works.</span></h2></div></div>
+    <div class="process-grid">
+      <article><b>01</b><span>🔎</span><h3>Discover</h3><p>Search materials and compare their details.</p></article>
+      <article><b>02</b><span>🛒</span><h3>Choose</h3><p>Select materials that fit your needs and budget.</p></article>
+      <article><b>03</b><span>🚚</span><h3>Connect</h3><p>Share delivery details and follow your order.</p></article>
+      <article><b>04</b><span>♻️</span><h3>Reuse</h3><p>Give useful materials another opportunity.</p></article>
+    </div>
+  </section>
+  <section class="about-cta"><span class="eyebrow">LET'S BUILD SOMETHING BETTER</span><h2>Every material has<br><em>another possibility.</em></h2><button class="btn btn-dark" onclick="showPage('sell')">Join the REMATIX movement ↗</button></section>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand"><a class="logo footer-logo" href="#" onclick="showPage('home')"><span class="logo-icon">R</span><span>REMATIX<small>ReBuild • Reuse • ReSell</small></span></a><p>A smarter marketplace for buying, selling and reusing construction materials.</p></div>
+    <div><h4>Explore</h4><a href="#" onclick="showPage('buy')">Buy Materials</a><a href="#" onclick="showPage('sell')">Sell Materials</a><a href="#" onclick="showPage('tracking')">Track Order</a></div>
+    <div><h4>Company</h4><a href="#" onclick="showPage('about')">About Us</a><a href="#" onclick="showPage('feedback')">Feedback</a><a href="mailto:hello@rematix.example">Contact</a></div>
+    <div><h4>Our promise</h4><p>♻️ Reuse more<br>💚 Waste less<br>🏗️ Build smarter</p></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 REMATIX. Demo marketplace project.</span><span>Made for a smarter building future ♻️</span></div>
+</footer>
+
+<button class="chat-launcher" onclick="toggleChat()">💬</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-head"><div><b>🤖 REMI Assistant</b><small>Here to help you build smarter</small></div><button onclick="toggleChat()">✕</button></div>
+  <div class="chat-messages" id="chatMessages"><div class="bot-message">Hey there! 👋 I'm REMI. Ask me about buying materials, selling stock, prices or order tracking.</div></div>
+  <form id="chatForm"><input id="chatInput" placeholder="Type your message..." autocomplete="off"><button>➤</button></form>
+</div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
